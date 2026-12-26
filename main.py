@@ -48,7 +48,9 @@ def window_return(symbol, hours):
 
 def record_bars(batch):
     for bar in batch.get("bars", []):
-        history.setdefault(bar["symbol"], []).append(int(bar["c"]))
+        closes = history.setdefault(bar["symbol"], [])
+        closes.append(int(bar["c"]))
+        del closes[:-64]
     for fill in batch.get("fills", []):
         if fill.get("status") == "filled":
             fills_seen[0] += 1
